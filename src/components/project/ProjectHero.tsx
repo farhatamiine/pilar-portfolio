@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import type { HygraphImage } from '@/lib/strapi'
+import { Develop } from '@/components/motion/Develop'
 
 interface ProjectHeroProps {
   coverImage: HygraphImage | null
@@ -20,15 +21,17 @@ export function ProjectHero({ coverImage, featuredImage, title, focalPoint }: Pr
   }
   return (
     <div className="w-full h-[70vh] relative overflow-hidden">
-      <Image
-        src={image.url}
-        alt={title}
-        fill
-        priority
-        className="object-cover"
-        style={{ objectPosition: focalPoint ?? 'center' }}
-        sizes="100vw"
-      />
+      <Develop onLoad className="absolute inset-0">
+        <Image
+          src={image.url}
+          alt={title}
+          fill
+          priority
+          className="object-cover"
+          style={{ objectPosition: focalPoint ?? 'center' }}
+          sizes="100vw"
+        />
+      </Develop>
     </div>
   )
 }

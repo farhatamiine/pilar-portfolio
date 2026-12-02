@@ -93,13 +93,13 @@ export function Nav({ locale }: NavProps) {
                 <Link
                   href={`/${loc}${restPath}`}
                   className={`font-mono text-label tracking-meta uppercase transition-colors hover:text-accent ${
-                    loc === locale ? 'text-accent' : solid ? 'text-ink/50' : 'text-paper/50'
+                    loc === locale ? 'text-accent' : solid ? 'text-ink/70' : 'text-paper/70'
                   }`}
                 >
                   {labels[loc]}
                 </Link>
                 {i < locales.length - 1 && (
-                  <span className={`text-xs select-none ${solid ? 'text-ink/20' : 'text-paper/20'}`} aria-hidden>·</span>
+                  <span className={`text-xs select-none ${solid ? 'text-ink/50' : 'text-paper/50'}`} aria-hidden>·</span>
                 )}
               </span>
             ))}
@@ -112,8 +112,8 @@ export function Nav({ locale }: NavProps) {
             <Link
               key={loc}
               href={`/${loc}${restPath}`}
-              className={`font-mono text-label tracking-meta uppercase transition-colors ${
-                loc === locale ? 'text-accent' : solid ? 'text-ink/60' : 'text-paper/60'
+              className={`font-mono text-label tracking-meta uppercase transition-colors py-3 ${
+                loc === locale ? 'text-accent' : solid ? 'text-ink/70' : 'text-paper/70'
               }`}
             >
               {labels[loc]}
@@ -121,8 +121,9 @@ export function Nav({ locale }: NavProps) {
           ))}
           <button
             onClick={() => setMenuOpen(v => !v)}
-            aria-label="Toggle menu"
-            className={`flex flex-col gap-1.5 p-1 transition-colors ${solid ? 'text-ink' : 'text-paper'}`}
+            aria-label="Menu"
+            aria-expanded={menuOpen}
+            className={`flex flex-col gap-1.5 p-3 -m-2 transition-colors ${solid ? 'text-ink' : 'text-paper'}`}
           >
             <motion.span
               animate={{ rotate: menuOpen ? 45 : 0, y: menuOpen ? 7 : 0 }}

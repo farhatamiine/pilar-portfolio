@@ -9,6 +9,7 @@ import { SpotlightSection } from '@/components/home/SpotlightSection';
 import { StatementSection } from '@/components/home/StatementSection';
 import { getAllProjects } from '@/lib/strapi';
 import { setRequestLocale } from 'next-intl/server';
+import { Stitch } from '@/components/motion/Stitch';
 
 interface HomePageProps {
     params: Promise<{ locale: string }>;
@@ -23,7 +24,8 @@ export default async function HomePage({ params }: HomePageProps) {
     } catch (err) {
         console.error('[Home] Strapi fetch failed:', err);
     }
-    const heroProject = projects[0] ?? null;
+    const withImage = projects.filter((p) => p.featuredImage);
+    const heroProject = withImage[0] ?? null;
 
     return (
         <>
@@ -44,10 +46,13 @@ export default async function HomePage({ params }: HomePageProps) {
             <SpotlightSection projects={projects} />
 
             {/* 6. Disciplines — 4 expanding hover rows */}
-            <DisciplinesSection />
+            <DisciplinesSection projects={withImage} />
 
             {/* 7. Process + bio + stats */}
-            <ProcessSection />
+            <div className="bg-paper px-8 md:px-20">
+                <Stitch />
+            </div>
+            <ProcessSection projects={withImage} />
 
             {/* 8. Collaborate CTA */}
             <CollaborateCTA />

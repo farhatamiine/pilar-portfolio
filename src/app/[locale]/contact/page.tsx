@@ -36,12 +36,16 @@ export default function ContactPage() {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setStatus('loading');
-        const res = await fetch('/api/contact', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(form),
-        });
-        setStatus(res.ok ? 'success' : 'error');
+        try {
+            const res = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(form),
+            });
+            setStatus(res.ok ? 'success' : 'error');
+        } catch {
+            setStatus('error');
+        }
     };
 
     return (
@@ -132,6 +136,7 @@ export default function ContactPage() {
                                         id="contact-name"
                                         type="text"
                                         required
+                                        maxLength={200}
                                         value={form.name}
                                         onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                                         onFocus={() => setFocused('name')}
@@ -152,6 +157,7 @@ export default function ContactPage() {
                                         id="contact-email"
                                         type="email"
                                         required
+                                        maxLength={320}
                                         value={form.email}
                                         onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
                                         onFocus={() => setFocused('email')}
@@ -171,6 +177,7 @@ export default function ContactPage() {
                                     <textarea
                                         id="contact-message"
                                         required
+                                        maxLength={5000}
                                         rows={5}
                                         value={form.message}
                                         onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}

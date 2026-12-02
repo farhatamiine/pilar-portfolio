@@ -7,6 +7,7 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { useLocale, useTranslations } from 'next-intl'
 import type { ProjectSummary } from '@/lib/strapi'
 import { Magnetic } from '@/components/ui/Magnetic'
+import { RiseText } from '@/components/motion/RiseText'
 
 const ease = [0.16, 1, 0.3, 1] as const
 
@@ -37,19 +38,17 @@ export function Hero({ featuredProject }: { featuredProject: ProjectSummary | nu
         </motion.div>
 
         {/* Artist name */}
-        <motion.div
-          className="my-auto"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease, delay: 0.25 }}
-        >
-          <h1 className="font-cormorant italic text-display leading-display text-paper tracking-tight">
-            Pilar<br />Olivero
-          </h1>
-          <p className="font-garamond text-body text-paper/75 mt-6 tracking-wide">
+        <div className="my-auto">
+          <RiseText as="h1" by="char" onLoad delay={0.35} text={'Pilar\nOlivero'} className="font-cormorant italic text-display leading-display text-paper tracking-tight" />
+          <motion.p
+            className="font-garamond text-body text-paper/75 mt-6 tracking-wide"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease, delay: 0.9 }}
+          >
             {t('disciplines')}
-          </p>
-        </motion.div>
+          </motion.p>
+        </div>
 
         {/* CTAs — each wrapped in Magnetic pull */}
         <motion.div
@@ -81,9 +80,9 @@ export function Hero({ featuredProject }: { featuredProject: ProjectSummary | nu
       {featuredProject?.featuredImage && (
         <motion.div
           className="lg:hidden absolute inset-0 overflow-hidden"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.4, ease, delay: 0.05 }}
+          initial={{ opacity: 0, filter: 'brightness(1.8) contrast(0.7) saturate(0.3)' }}
+          animate={{ opacity: 1, filter: 'brightness(1) contrast(1) saturate(1)' }}
+          transition={{ opacity: { duration: 1.4, ease }, filter: { duration: 3, ease: 'easeOut', delay: 0.2 } }}
         >
           <Image
             src={featuredProject.featuredImage.url}
@@ -100,9 +99,9 @@ export function Hero({ featuredProject }: { featuredProject: ProjectSummary | nu
       {/* ── Right panel: featured image with scroll parallax (desktop) ── */}
       <motion.div
         className="hidden lg:block absolute right-0 top-0 w-[58vw] h-full overflow-hidden"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1.4, ease, delay: 0.05 }}
+        initial={{ opacity: 0, filter: 'brightness(1.8) contrast(0.7) saturate(0.3)' }}
+        animate={{ opacity: 1, filter: 'brightness(1) contrast(1) saturate(1)' }}
+        transition={{ opacity: { duration: 1.4, ease }, filter: { duration: 3, ease: 'easeOut', delay: 0.2 } }}
       >
         {featuredProject?.featuredImage ? (
           <motion.div
@@ -129,7 +128,7 @@ export function Hero({ featuredProject }: { featuredProject: ProjectSummary | nu
 
       {/* Scroll hint */}
       <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2 z-10"
         initial={{ opacity: 0 }}
         animate={{ opacity: 0.5 }}
         transition={{ delay: 1.2, duration: 0.8 }}

@@ -109,6 +109,7 @@ html {
   color: var(--text);
   font-family: var(--font-eb-garamond), Georgia, serif;
   overflow-x: hidden;
+  scroll-padding-top: 6rem;
 }
 
 body {
@@ -129,4 +130,15 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+[style*="opacity:0"]:focus-within,
+[style*="opacity: 0"]:focus-within {
+  opacity: 1 !important;
+  transform: none !important;
 }

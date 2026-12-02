@@ -6,6 +6,8 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import type { ProjectSummary } from '@/lib/strapi'
+import { joinMeta } from '@/lib/utils'
+import { Develop } from '@/components/motion/Develop'
 
 interface SpotlightSectionProps { projects: ProjectSummary[] }
 
@@ -18,14 +20,14 @@ export function SpotlightSection({ projects }: SpotlightSectionProps) {
 
   return (
     <section className="bg-ink py-28 md:py-44 px-8 md:px-20 overflow-hidden">
-      <motion.p
+      <motion.h2
         className="font-mono text-label tracking-label uppercase text-accent/90 mb-12"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
       >
         {t('spotlightLabel')}
-      </motion.p>
+      </motion.h2>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-4 items-end">
         {display.map((project, i) => (
@@ -59,6 +61,7 @@ function SpotlightCard({
         {/* Image container */}
         <div className={`relative ${heights[index]} overflow-hidden bg-ink/50 mb-5`}>
           {project.featuredImage ? (
+            <Develop className="absolute inset-0" delay={index * 0.15}>
             <motion.div className="absolute inset-0"
               whileHover={{ scale: 1.04 }}
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
@@ -71,6 +74,7 @@ function SpotlightCard({
                 sizes="(max-width: 768px) 100vw, 33vw"
               />
             </motion.div>
+            </Develop>
           ) : (
             <div className="absolute inset-0 bg-gradient-to-b from-ink/20 to-ink/60" />
           )}
@@ -94,7 +98,7 @@ function SpotlightCard({
         {/* Title */}
         <div>
           <p className="font-mono text-label tracking-label uppercase text-paper/60 mb-2">
-            {project.year}{project.subtitle ? ` · ${project.subtitle.split(' · ')[0]}` : ''}
+            {joinMeta(project.year, project.subtitle?.split(' · ')[0])}
           </p>
           <h3 className="font-cormorant text-subhead text-paper group-hover:italic transition-all duration-200">
             {project.title}

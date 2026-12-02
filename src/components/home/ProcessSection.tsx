@@ -5,23 +5,20 @@ import Link from 'next/link'
 import { motion, useMotionValue, useTransform, animate, useInView } from 'framer-motion'
 import { useLocale, useTranslations } from 'next-intl'
 import { useRef, useEffect } from 'react'
+import type { ProjectSummary } from '@/lib/strapi'
+import { RiseText } from '@/components/motion/RiseText'
+import { Develop } from '@/components/motion/Develop'
 
-const processImages = [
-  { src: 'https://picsum.photos/seed/process-a/500/700', alt: 'Studio detail', span: 'row-span-2' },
-  { src: 'https://picsum.photos/seed/process-b/500/400', alt: 'Thread work', span: '' },
-  { src: 'https://picsum.photos/seed/process-c/500/400', alt: 'Darkroom', span: '' },
-  { src: 'https://picsum.photos/seed/process-d/500/600', alt: 'Performance sketch', span: '' },
-]
 
 function CountUp({ target, suffix = '' }: { target: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null)
   const isInView = useInView(ref, { once: true, margin: '-80px' })
-  const count = useMotionValue(0)
+  const count = useMotionValue(target)
   const rounded = useTransform(count, (v) => Math.round(v))
 
   useEffect(() => {
     if (isInView) {
-      animate(count, target, { duration: 1.6, ease: [0.16, 1, 0.3, 1] })
+      animate(count, [0, target], { duration: 1.6, ease: [0.16, 1, 0.3, 1] })
     }
   }, [isInView, count, target])
 
@@ -32,7 +29,8 @@ function CountUp({ target, suffix = '' }: { target: number; suffix?: string }) {
   )
 }
 
-export function ProcessSection() {
+export function ProcessSection({ projects }: { projects: ProjectSummary[] }) {
+  const processImages = projects.slice(-4).map((p) => ({ src: p.featuredImage!.url, alt: p.featuredImage!.alternativeText || p.title }))
   const locale = useLocale()
   const t = useTranslations('about')
 
@@ -51,15 +49,7 @@ export function ProcessSection() {
             {t('practiceLabel')}
           </motion.p>
 
-          <motion.h2
-            className="font-cormorant text-title text-ink leading-head mb-8"
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          >
-            {t('layersTitle')}
-          </motion.h2>
+          <RiseText as="h2" className="font-cormorant text-title text-ink leading-head mb-8" text={t('layersTitle')} />
 
           <motion.div
             className="space-y-5"
@@ -115,7 +105,7 @@ export function ProcessSection() {
           </motion.div>
         </div>
 
-        {/* Right: image mosaic */}
+        {processImages.length === 4 && (
         <motion.div
           className="grid grid-cols-2 grid-rows-3 gap-3 h-[560px]"
           initial={{ opacity: 0, x: 20 }}
@@ -125,45 +115,54 @@ export function ProcessSection() {
         >
           {/* Tall image left */}
           <div className="row-span-2 relative overflow-hidden bg-grain">
+            <Develop className="absolute inset-0" delay={0}>
             <motion.div
               className="absolute inset-0"
               whileHover={{ scale: 1.04 }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             >
-              <Image src={processImages[0].src} alt={processImages[0].alt} fill className="object-cover" sizes="25vw" />
+              <Image src={processImages[0].src} alt={processImages[0].alt} fill className="object-cover" sizes="(min-width: 1024px) 25vw, 50vw" />
             </motion.div>
+            </Develop>
           </div>
           {/* Top right */}
           <div className="relative overflow-hidden bg-grain">
+            <Develop className="absolute inset-0" delay={0.15}>
             <motion.div
               className="absolute inset-0"
               whileHover={{ scale: 1.04 }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             >
-              <Image src={processImages[1].src} alt={processImages[1].alt} fill className="object-cover" sizes="25vw" />
+              <Image src={processImages[1].src} alt={processImages[1].alt} fill className="object-cover" sizes="(min-width: 1024px) 25vw, 50vw" />
             </motion.div>
+            </Develop>
           </div>
           {/* Middle right */}
           <div className="relative overflow-hidden bg-grain">
+            <Develop className="absolute inset-0" delay={0.3}>
             <motion.div
               className="absolute inset-0"
               whileHover={{ scale: 1.04 }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             >
-              <Image src={processImages[2].src} alt={processImages[2].alt} fill className="object-cover" sizes="25vw" />
+              <Image src={processImages[2].src} alt={processImages[2].alt} fill className="object-cover" sizes="(min-width: 1024px) 25vw, 50vw" />
             </motion.div>
+            </Develop>
           </div>
           {/* Bottom full-width */}
           <div className="col-span-2 relative overflow-hidden bg-grain">
+            <Develop className="absolute inset-0" delay={0.45}>
             <motion.div
               className="absolute inset-0"
               whileHover={{ scale: 1.04 }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             >
-              <Image src={processImages[3].src} alt={processImages[3].alt} fill className="object-cover" sizes="50vw" />
+              <Image src={processImages[3].src} alt={processImages[3].alt} fill className="object-cover" sizes="(min-width: 1024px) 50vw, 100vw" />
             </motion.div>
+            </Develop>
           </div>
         </motion.div>
+        )}
 
       </div>
     </section>

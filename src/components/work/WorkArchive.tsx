@@ -6,8 +6,9 @@ import Link from 'next/link'
 import { motion, AnimatePresence, useMotionValue, useTransform, useSpring } from 'framer-motion'
 import { useLocale, useTranslations } from 'next-intl'
 import type { ProjectSummary } from '@/lib/strapi'
+import { joinMeta } from '@/lib/utils'
+import { RiseText } from '@/components/motion/RiseText'
 
-const ease = [0.16, 1, 0.3, 1] as const
 
 const FILTERS = ['All', 'Textile', 'Photography', 'Performance', 'Installation'] as const
 type Filter = (typeof FILTERS)[number]
@@ -53,13 +54,7 @@ export function WorkArchive({ projects }: WorkArchiveProps) {
           >
             {t('archiveLabel')}
           </motion.p>
-          <motion.h1
-            className="font-cormorant italic text-headline text-ink leading-display"
-            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease }}
-          >
-            {t('obraLabel')}
-          </motion.h1>
+          <RiseText as="h1" className="font-cormorant italic text-headline text-ink leading-display" text={t('obraLabel')} onLoad />
         </div>
 
         {/* Filter pills */}
@@ -178,8 +173,7 @@ function ProjectCard({ project, index, locale }: { project: ProjectSummary; inde
               {project.title}
             </h2>
             <p className="font-mono text-label text-ink/50 tracking-meta mt-1">
-              {project.year}
-              {project.subtitle ? ` · ${project.subtitle.split(' · ')[0]}` : ''}
+              {joinMeta(project.year, project.subtitle?.split(' · ')[0])}
             </p>
           </div>
           <span className="font-mono text-xs text-accent opacity-0 group-hover:opacity-100 transition-opacity mt-1 shrink-0">

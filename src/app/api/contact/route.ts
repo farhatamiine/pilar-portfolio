@@ -1,6 +1,5 @@
 import { Resend } from 'resend'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 // ─── HTML email template ──────────────────────────────────────────────────────
@@ -108,9 +107,20 @@ function buildHtml(name: string, email: string, message: string): string {
 // ─── Route handler ────────────────────────────────────────────────────────────
 
 export async function POST(request: Request) {
-  const { name, email, message } = await request.json()
+  const from = process.env.RESEND_FROM_EMAIL
+  const to = process.env.CONTACT_EMAIL
+  if (!process.env.RESEND_API_KEY?.startsWith('re_') || !from || !to) {
+    console.error('Contact form is not configured: check RESEND_API_KEY, RESEND_FROM_EMAIL and CONTACT_EMAIL')
+    return Response.json({ error: 'Contact form is unavailable' }, { status: 503 })
+  }
 
-  if (!name?.trim() || !email?.trim() || !message?.trim()) {
+  const body = await request.json().catch(() => null)
+  const field = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
+  const name = field(body?.name, 200).replace(/[\r\n]+/g, ' ')
+  const email = field(body?.email, 320)
+  const message = field(body?.message, 5000)
+
+  if (!name || !email || !message) {
     return Response.json({ error: 'All fields are required' }, { status: 400 })
   }
 
@@ -118,9 +128,9 @@ export async function POST(request: Request) {
     return Response.json({ error: 'Invalid email address' }, { status: 400 })
   }
 
-  const { error } = await resend.emails.send({
-    from: process.env.RESEND_FROM_EMAIL!,
-    to: process.env.CONTACT_EMAIL!,
+  const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
+    from,
+    to,
     replyTo: email,
     subject: `New message from ${name} — pilarolivero.art`,
     html: buildHtml(name, email, message),

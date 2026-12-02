@@ -6,15 +6,15 @@ import { Cormorant_Garamond, EB_Garamond, DM_Mono } from 'next/font/google'
 //   --font-dm-mono     → fontFamily.mono
 
 export const cormorant = Cormorant_Garamond({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['300', '400', '500', '600'],
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
   style: ['normal', 'italic'],
   variable: '--font-cormorant',
   display: 'swap',
 })
 
 export const ebGaramond = EB_Garamond({
-  subsets: ['latin', 'latin-ext'],
+  subsets: ['latin'],
   weight: ['400', '500'],
   style: ['normal', 'italic'],
   variable: '--font-eb-garamond',
@@ -22,7 +22,7 @@ export const ebGaramond = EB_Garamond({
 })
 
 export const dmMono = DM_Mono({
-  subsets: ['latin', 'latin-ext'],
+  subsets: ['latin'],
   weight: ['300', '400'],
   style: ['normal', 'italic'],
   variable: '--font-dm-mono',

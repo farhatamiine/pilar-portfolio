@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { useTranslations } from 'next-intl'
 import { RichText } from '@/components/ui/RichText'
 import type { AboutPage } from '@/lib/strapi'
+import { RiseText } from '@/components/motion/RiseText'
 
 const ease = [0.16, 1, 0.3, 1] as const
 
@@ -34,13 +35,7 @@ export function AboutBio({ aboutPage }: AboutBioProps) {
           >
             {t('bioLabel')}
           </motion.p>
-          <motion.h2
-            className="font-cormorant italic text-heading text-ink leading-head"
-            initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }} transition={{ duration: 0.7, ease }}
-          >
-            {data?.heading ?? 'Pilar Olivero'}
-          </motion.h2>
+          <RiseText as="h2" className="font-cormorant italic text-heading text-ink leading-head" text={data?.heading ?? 'Pilar Olivero'} />
           {data?.subtitle && (
             <p className="font-mono text-label tracking-meta uppercase text-ink/50 mt-4 leading-relaxed">
               {data.subtitle}

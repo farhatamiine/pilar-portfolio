@@ -4,6 +4,7 @@ import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useRef } from 'react';
+import { RiseText } from '@/components/motion/RiseText'
 
 const MotionLink = motion(Link);
 
@@ -69,15 +70,7 @@ export function CollaborateCTA() {
                     {t('label')}
                 </motion.p>
 
-                <motion.h2
-                    className="font-cormorant italic text-headline text-paper leading-display mb-10"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                >
-                    {t('heading')}
-                </motion.h2>
+                <RiseText as="h2" className="font-cormorant italic text-headline text-paper leading-display mb-10" text={t('heading')} />
 
                 <motion.p
                     className="font-garamond text-paper/70 text-body leading-relaxed max-w-lg mb-14"

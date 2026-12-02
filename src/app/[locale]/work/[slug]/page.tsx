@@ -13,6 +13,9 @@ import { ProjectStatement } from '@/components/project/ProjectStatement'
 import { ProjectImageGallery } from '@/components/project/ProjectImageGallery'
 import { ProjectNav } from '@/components/project/ProjectNav'
 import { ReadingProgress } from '@/components/project/ReadingProgress'
+import { joinMeta } from '@/lib/utils'
+import { Stitch } from '@/components/motion/Stitch'
+import { RiseText } from '@/components/motion/RiseText'
 
 interface ProjectPageProps {
   params: Promise<{ locale: string; slug: string }>
@@ -80,10 +83,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <ReadingProgress />
       <ProjectHero coverImage={project.coverImage} featuredImage={project.featuredImage} title={project.title} focalPoint={project.coverFocalPoint} />
       <div className="px-6 md:px-0 max-w-[720px] mx-auto mt-16 md:mt-20">
-        <h1 className="font-cormorant italic text-title text-ink leading-head">{project.title}</h1>
+        <RiseText as="h1" text={project.title} className="font-cormorant italic text-title text-ink leading-head" />
         <p className="font-mono text-xs tracking-[0.2em] uppercase text-muted mt-4">
-          {project.year}{project.subtitle ? ` · ${project.subtitle}` : ''}
+          {joinMeta(project.year, project.subtitle)}
         </p>
+        <Stitch className="mt-12" />
       </div>
       <ProjectStatement description={project.description} />
       <ProjectImageGallery images={project.gallery} title={project.title} />

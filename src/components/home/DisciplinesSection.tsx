@@ -3,6 +3,9 @@
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
+import type { ProjectSummary } from '@/lib/strapi';
+import { RiseText } from '@/components/motion/RiseText';
+import { Develop } from '@/components/motion/Develop';
 import {
     Accordion,
     AccordionContent,
@@ -13,14 +16,17 @@ import {
 const disciplineIds = ['textile', 'photo', 'performance', 'installation'] as const;
 type DisciplineId = typeof disciplineIds[number];
 
-const disciplineImages: Record<DisciplineId, string> = {
-    textile:      'https://fastly.picsum.photos/seed/textile-d/800/600',
-    photo:        'https://fastly.picsum.photos/seed/photo-d/800/600',
-    performance:  'https://fastly.picsum.photos/seed/performance-d/800/600',
-    installation: 'https://fastly.picsum.photos/seed/install-d/800/600',
+const disciplineSlugs: Record<DisciplineId, string[]> = {
+    textile:      ['la-tisseuse', 'la-tisseuse-1', 'changement-d-etat', 'change-of-state'],
+    photo:        ['diez-rollos-35-milimetros', 'dilucidar'],
+    performance:  [],
+    installation: ['au-milieu-de-murs-fragiles'],
 };
 
-export function DisciplinesSection() {
+export function DisciplinesSection({ projects }: { projects: ProjectSummary[] }) {
+    const imageFor = (id: DisciplineId) =>
+        disciplineSlugs[id].map((slug) => projects.find((p) => p.slug === slug)).find(Boolean)?.featuredImage ?? null;
+
     const t      = useTranslations('disciplines');
     const tAbout = useTranslations('about');
 
@@ -37,15 +43,7 @@ export function DisciplinesSection() {
                 >
                     {tAbout('practiceLabel')}
                 </motion.p>
-                <motion.h2
-                    className="font-cormorant italic text-title text-ink leading-head"
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                >
-                    {tAbout('practiceTitle')}
-                </motion.h2>
+                <RiseText as="h2" className="font-cormorant italic text-title text-ink leading-head" text={tAbout('practiceTitle')} />
             </div>
 
             {/* ── Accordion ── */}
@@ -55,7 +53,9 @@ export function DisciplinesSection() {
                 collapsible
                 className="border-t border-grain"
             >
-                {disciplineIds.map((id, i) => (
+                {disciplineIds.map((id, i) => {
+                    const image = imageFor(id);
+                    return (
                     <AccordionItem
                         key={id}
                         value={id}
@@ -117,10 +117,7 @@ export function DisciplinesSection() {
                         </AccordionTrigger>
 
                         <AccordionContent
-                            className="
-                                bg-ink relative
-                                grid grid-cols-1 md:grid-cols-2
-                            "
+                            className={`bg-ink relative grid grid-cols-1 ${image ? 'md:grid-cols-2' : ''}`}
                         >
                             {/* Text panel */}
                             <div className="px-8 md:px-20 py-8 md:py-12 space-y-4">
@@ -133,18 +130,23 @@ export function DisciplinesSection() {
                             </div>
 
                             {/* Image panel — desktop only */}
-                            <div className="hidden md:block relative min-h-[320px] md:min-h-[420px] border-l border-paper/10">
-                                <Image
-                                    src={disciplineImages[id]}
-                                    alt={t(`${id}.title`)}
-                                    fill
-                                    className="object-cover"
-                                    sizes="50vw"
-                                />
-                            </div>
+                            {image && (
+                                <div className="hidden md:block relative min-h-[320px] md:min-h-[420px] border-l border-paper/10">
+                                    <Develop className="absolute inset-0">
+                                        <Image
+                                            src={image.url}
+                                            alt={image.alternativeText || t(`${id}.title`)}
+                                            fill
+                                            className="object-cover"
+                                            sizes="50vw"
+                                        />
+                                    </Develop>
+                                </div>
+                            )}
                         </AccordionContent>
                     </AccordionItem>
-                ))}
+                    );
+                })}
             </Accordion>
 
         </section>

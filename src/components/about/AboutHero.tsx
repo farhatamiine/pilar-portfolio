@@ -3,24 +3,27 @@
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { useTranslations } from 'next-intl'
+import type { HygraphImage } from '@/lib/strapi'
+import { RiseText } from '@/components/motion/RiseText'
 
-const ease = [0.16, 1, 0.3, 1] as const
 
-export function AboutHero() {
+export function AboutHero({ portrait }: { portrait: HygraphImage | null }) {
   const t = useTranslations('about')
   return (
     <section className="relative bg-ink min-h-dvh flex items-end overflow-hidden">
 
       {/* Portrait image — full bleed */}
       <div className="absolute inset-0">
-        <Image
-          src="https://picsum.photos/seed/portrait-pilar/1200/1600"
-          alt="Pilar Olivero"
-          fill
-          className="object-cover object-top grayscale"
-          sizes="100vw"
-          priority
-        />
+        {portrait && (
+          <Image
+            src={portrait.url}
+            alt={portrait.alternativeText || 'Pilar Olivero'}
+            fill
+            className="object-cover object-top grayscale"
+            sizes="100vw"
+            priority
+          />
+        )}
         {/* Dark gradient from bottom */}
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/10" />
       </div>
@@ -35,14 +38,7 @@ export function AboutHero() {
           >
             {t('profileLabel')}
           </motion.p>
-
-          <motion.h1
-            className="font-cormorant italic text-display text-paper leading-display mb-6"
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.9, ease }}
-          >
-            Pilar<br />Olivero
-          </motion.h1>
+          <RiseText as="h1" by="char" onLoad delay={0.4} text={'Pilar\nOlivero'} className="font-cormorant italic text-display text-paper leading-display mb-6" />
 
           <motion.div
             className="flex flex-wrap gap-x-6 gap-y-2"

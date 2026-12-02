@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useLocale, useTranslations } from 'next-intl'
 import type { ProjectSummary } from '@/lib/strapi'
+import { joinMeta } from '@/lib/utils'
 
 interface ProjectListProps { projects: ProjectSummary[] }
 
@@ -23,7 +24,7 @@ export function ProjectList({ projects }: ProjectListProps) {
       {/* ── Left: numbered project list ──────────────────────── */}
       <div className="w-[42vw] flex flex-col justify-center px-14 py-20">
 
-        <motion.p
+        <motion.h2
           className="font-mono text-label tracking-label uppercase text-muted mb-10"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -31,7 +32,7 @@ export function ProjectList({ projects }: ProjectListProps) {
           transition={{ duration: 0.6 }}
         >
           {t('obraLabel')}
-        </motion.p>
+        </motion.h2>
 
         <ol>
           {projects.map((project, i) => (
@@ -59,7 +60,7 @@ export function ProjectList({ projects }: ProjectListProps) {
                     {project.title}
                   </motion.span>
                   <span className="font-mono text-label text-muted tracking-meta">
-                    {project.year}{project.subtitle ? ` · ${project.subtitle}` : ''}
+                    {joinMeta(project.year, project.subtitle)}
                   </span>
                 </span>
                 <motion.span
@@ -104,7 +105,7 @@ export function ProjectList({ projects }: ProjectListProps) {
               {/* Active project label overlay */}
               <div className="absolute bottom-8 left-8">
                 <p className="font-mono text-label tracking-meta uppercase text-paper/60">
-                  {String(activeIndex + 1).padStart(2, '0')} — {active.year}
+                  {[String(activeIndex + 1).padStart(2, '0'), active.year].filter(Boolean).join(' — ')}
                 </p>
                 <p className="font-cormorant italic text-2xl text-paper/90 mt-1">
                   {active.title}
@@ -122,7 +123,7 @@ export function ProjectList({ projects }: ProjectListProps) {
             >
               <div>
                 <p className="font-mono text-label tracking-meta uppercase text-muted">
-                  {String(activeIndex + 1).padStart(2, '0')} — {active?.year}
+                  {[String(activeIndex + 1).padStart(2, '0'), active?.year].filter(Boolean).join(' — ')}
                 </p>
                 <p className="font-cormorant italic text-2xl text-ink/40 mt-1">
                   {active?.title}

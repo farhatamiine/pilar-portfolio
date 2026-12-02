@@ -4,6 +4,7 @@ import { AboutBio } from '@/components/about/AboutBio'
 import { CVAccordion } from '@/components/about/CVAccordion'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import type { Metadata } from 'next'
+import { Stitch } from '@/components/motion/Stitch'
 
 interface AboutPageProps {
   params: Promise<{ locale: string }>
@@ -34,8 +35,11 @@ export default async function AboutPage({ params }: AboutPageProps) {
 
   return (
     <>
-      <AboutHero />
+      <AboutHero portrait={aboutPage?.profileImage ?? null} />
       <AboutBio aboutPage={aboutPage} />
+      <div className="bg-paper px-8 md:px-20">
+        <Stitch />
+      </div>
       <CVAccordion exhibitions={exhibitions} />
     </>
   )

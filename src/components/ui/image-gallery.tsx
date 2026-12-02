@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
 import { AspectRatio } from '@/components/ui/aspect-ratio'
 import { cn } from '@/lib/utils'
+import { Develop } from '@/components/motion/Develop'
 
 export interface GalleryImage {
   src: string
@@ -223,7 +224,7 @@ function Lightbox({ images, activeIndex, direction, onClose, onNavigate }: Light
                   <button
                     key={i}
                     onClick={() => onNavigate(i, i > activeIndex ? 1 : -1)}
-                    className="relative flex-shrink-0 overflow-hidden transition-all duration-300 ease-in-out focus-visible:outline-none"
+                    className="relative flex-shrink-0 overflow-hidden transition-all duration-300 ease-in-out"
                     style={{
                       width: `${thumbW}px`,
                       height: '54px',
@@ -280,21 +281,23 @@ function GalleryItem({
       className="w-full"
     >
       <button
-        className="w-full block cursor-zoom-in group relative overflow-hidden focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/30"
+        className="w-full block cursor-zoom-in group relative overflow-hidden focus-visible:ring-1 focus-visible:ring-white/30"
         onClick={onClick}
         aria-label={`Open image ${index + 1}`}
       >
         <AspectRatio ratio={aspectRatio}>
           {/* Subtle warm vignette on hover */}
           <div className="absolute inset-0 z-10 bg-black/0 group-hover:bg-black/8 transition-colors duration-500 ease-out" />
-          <Image
-            src={image.src}
-            alt={image.alt}
-            fill
-            sizes="(max-width: 768px) 100vw, 33vw"
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-            loading={index < 3 ? 'eager' : 'lazy'}
-          />
+          <Develop className="absolute inset-0" delay={(index % 3) * 0.12}>
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              sizes="(max-width: 768px) 100vw, 33vw"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              loading={index < 3 ? 'eager' : 'lazy'}
+            />
+          </Develop>
         </AspectRatio>
       </button>
     </motion.div>

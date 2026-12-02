@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useTranslations } from 'next-intl'
 import type { Exhibition } from '@/lib/strapi'
+import { RiseText } from '@/components/motion/RiseText'
 
 type SectionKey = 'solo' | 'collective'
 
@@ -36,13 +37,7 @@ export function CVAccordion({ exhibitions }: CVAccordionProps) {
       >
         {t('cvLabel')}
       </motion.p>
-      <motion.h2
-        className="font-cormorant italic text-title text-ink mb-16 leading-head"
-        initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }} transition={{ duration: 0.7 }}
-      >
-        {t('trajectory')}
-      </motion.h2>
+      <RiseText as="h2" className="font-cormorant italic text-title text-ink mb-16 leading-head" text={t('trajectory')} />
 
       <div className="space-y-0">
         {SECTIONS.map(({ key, label, isCollective }) => {
